@@ -1,0 +1,12 @@
+SELECT 
+    CASE 
+        WHEN order_count = 1 THEN 'New Customer'
+        ELSE 'Repeat Customer' 
+    END AS customer_type,
+    COUNT(*) AS total_customers
+FROM (
+    SELECT customer_id, COUNT(order_id) AS order_count
+    FROM orders
+    GROUP BY customer_id
+) t
+GROUP BY customer_type;
